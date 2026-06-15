@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TaskMaster</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="screen-login" class="screen active">
+  <div class="login-container">
+    <div class="login-logo">Task<span>Master</span></div>
+    <p class="login-tagline">Stay on top of everything ✨</p>
+    <div class="login-card">
+      <div class="avatar-circle">👤</div>
+      <div class="input-group">
+        <label>Full Name *</label>
+        <input type="text" id="login-name" placeholder="e.g. Cindy"/>
+      </div>
+      <div class="input-group">
+        <label>Email (optional)</label>
+        <input type="email" id="login-email" placeholder="cindy@email.com"/>
+      </div>
+      <div class="input-group">
+        <label>Password (optional)</label>
+        <input type="password" id="login-password" placeholder="••••••••"/>
+      </div>
+      <div class="login-error" id="login-error"></div>
+      <button class="btn-primary" id="login-btn">Login →</button>
+      <p class="login-switch">No account? <span id="goto-signup">Sign Up</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- APP SCREEN -->
+<div id="screen-app" class="screen">
+  <header class="app-header">
+    <div class="header-left">
+      <div class="header-avatar" id="header-avatar">👤</div>
+      <div>
+        <div class="header-greeting" id="header-greeting">Good morning!</div>
+        <div class="header-name" id="header-name">User</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div style="font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:800;color:var(--accent);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:5px 10px;" id="live-clock">12:00 AM</div><button class="dark-toggle" id="dark-toggle">🌙</button>
+      <button class="logout-btn" id="logout-btn">⏏️</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- HOME TAB -->
+    <div class="tab-content active" id="tab-home">
+      <div class="progress-card">
+        <div class="progress-top">
+          <span class="progress-label">Today's Progress</span>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-sub" id="progress-sub">0 of 0 tasks complete</div>
+      </div>
+
+      <div class="section-title">📅 This Week</div>
+      <div class="cal-strip" id="cal-strip"></div>
+
+      <div class="section-title">⏰ Active Timer</div>
+      <div class="timer-card">
+        <div class="timer-ring-wrap">
+          <svg class="timer-svg" viewBox="0 0 100 100">
+            <circle class="timer-track" cx="50" cy="50" r="40"/>
+            <circle class="timer-progress" id="timer-circle" cx="50" cy="50" r="40"/>
+          </svg>
+          <div class="timer-center">
+            <div class="timer-time" id="timer-display">00:00</div>
+            <div class="timer-lbl">timer</div>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <div class="timer-task-name" id="timer-task-name">No task selected</div>
+          <div class="timer-priority-badge" id="timer-priority"></div>
+          <div class="timer-btns">
+            <button class="btn-sm btn-green" id="timer-start">▶️ Start</button>
+            <button class="btn-sm btn-orange" id="timer-pause">⏸️ Pause</button>
+            <button class="btn-sm btn-gray" id="timer-reset">↺ Reset</button>
+          </div>
+          <div style="font-size:0.72rem;font-weight:600;color:var(--text2);text-transform:uppercase;margin-bottom:6px;">Set Countdown</div><div class="timer-set-row">
+            <input type="number" id="timer-minutes" placeholder="mins" min="1" max="120" style="width:70px;background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:7px 6px;font-size:0.9rem;color:var(--text);text-align:center;"/>
+            <button class="btn-sm btn-blue" id="timer-set-btn">Set</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="alarm-stages-row">
+        <div class="alarm-stage stage-yellow" id="alarm-30">🟡 30 min</div>
+        <div class="alarm-stage stage-orange" id="alarm-5">🟠 5 min</div>
+        <div class="alarm-stage stage-red" id="alarm-now">🔴 Now!</div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">📋 My Tasks</div>
+        <button class="btn-add-task" id="open-add-task">+ Add Task</button>
+      </div>
+      <div class="add-task-form hidden" id="add-task-form">
+        <input type="text" id="task-name-input" placeholder="Task name..."/>
+        <div style="font-size:0.75rem;font-weight:600;color:var(--text2);text-transform:uppercase;margin-bottom:4px;">Time (AM/PM)</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="number" id="task-hour" placeholder="HH" min="1" max="12" style="width:60px;background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:9px 6px;font-size:0.95rem;color:var(--text);text-align:center;"/>
+        <span style="font-size:1.2rem;font-weight:800;color:var(--text2);">:</span>
+        <input type="number" id="task-min" placeholder="MM" min="0" max="59" style="width:60px;background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:9px 6px;font-size:0.95rem;color:var(--text);text-align:center;"/>
+        <select id="task-ampm" style="background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:9px 8px;font-size:0.9rem;color:var(--text);font-weight:700;">
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+        <select id="task-priority-input">
+          <option value="1">🔴 Priority 1 — High</option>
+          <option value="2">🟠 Priority 2 — Medium</option>
+          <option value="3">🟢 Priority 3 — Low</option>
+        </select>
+        <div class="form-btns">
+          <button class="btn-sm btn-green" id="save-task-btn">✅ Save</button>
+          <button class="btn-sm btn-gray" id="cancel-task-btn">Cancel</button>
+        </div>
+      </div>
+
+      <div class="task-group">
+        <div class="task-group-title t-incoming">📥 Incoming</div>
+        <div id="list-incoming"></div>
+        <div class="empty-state" id="empty-incoming">No incoming tasks</div>
+      </div>
+      <div class="task-group">
+        <div class="task-group-title t-due">⏳ Due Soon</div>
+        <div id="list-due"></div>
+        <div class="empty-state" id="empty-due">Nothing due soon</div>
+      </div>
+      <div class="task-group">
+        <div class="task-group-title t-missed">🔴 Missed</div>
+        <div id="list-missed"></div>
+        <div class="empty-state" id="empty-missed">No missed tasks 🎉</div>
+      </div>
+      <div class="task-group">
+        <div class="task-group-title t-done">✅ Completed</div>
+        <div id="list-done"></div>
+        <div class="empty-state" id="empty-done">No completed tasks yet</div>
+      </div>
+    </div>
+
+    <!-- CALENDAR TAB -->
+    <div class="tab-content hidden" id="tab-calendar">
+      <div class="cal-nav-row">
+        <button class="cal-nav-btn" id="cal-prev">‹</button>
+        <div class="cal-month-title" id="cal-month-title"></div>
+        <button class="cal-nav-btn" id="cal-next">›</button>
+      </div>
+      <div class="cal-grid-header">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="section-header">
+        <div class="section-title" id="selected-date-label">Select a date</div>
+        <button class="btn-add-task" id="open-add-event">+ Add Event</button>
+      </div>
+      <div class="add-task-form hidden" id="add-event-form">
+        <input type="text" id="event-title-input" placeholder="Event title..."/>
+        <div style="font-size:0.75rem;font-weight:600;color:var(--text2);text-transform:uppercase;margin-bottom:4px;">Time (AM/PM)</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="number" id="event-hour" placeholder="HH" min="1" max="12" style="width:60px;background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:9px 6px;font-size:0.95rem;color:var(--text);text-align:center;"/>
+        <span style="font-size:1.2rem;font-weight:800;color:var(--text2);">:</span>
+        <input type="number" id="event-min" placeholder="MM" min="0" max="59" style="width:60px;background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:9px 6px;font-size:0.95rem;color:var(--text);text-align:center;"/>
+        <select id="event-ampm" style="background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:9px 8px;font-size:0.9rem;color:var(--text);font-weight:700;">
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+        <input type="text" id="event-location-input" placeholder="Location (optional)"/>
+        <div class="form-btns">
+          <button class="btn-sm btn-green" id="save-event-btn">✅ Save</button>
+          <button class="btn-sm btn-gray" id="cancel-event-btn">Cancel</button>
+        </div>
+      </div>
+      <div id="events-list"></div>
+      <div class="empty-state" id="empty-events">No events for this day</div>
+    </div>
+
+    <!-- SCHEDULE TAB -->
+    <div class="tab-content hidden" id="tab-schedule">
+      <div class="schedule-date-display" id="schedule-date"></div>
+      <div class="section-header">
+        <div class="section-title">🗓️ Daily Schedule</div>
+        <button class="btn-add-task" id="open-add-schedule">+ Add Block</button>
+      </div>
+      <div class="add-task-form hidden" id="add-schedule-form">
+        <input type="text" id="sched-title-input" placeholder="Activity name..."/>
+        <div style="font-size:0.75rem;font-weight:600;color:var(--text2);text-transform:uppercase;margin-bottom:4px;">Time (AM/PM)</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="number" id="sched-hour" placeholder="HH" min="1" max="12" style="width:60px;background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:9px 6px;font-size:0.95rem;color:var(--text);text-align:center;"/>
+        <span style="font-size:1.2rem;font-weight:800;color:var(--text2);">:</span>
+        <input type="number" id="sched-min" placeholder="MM" min="0" max="59" style="width:60px;background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:9px 6px;font-size:0.95rem;color:var(--text);text-align:center;"/>
+        <select id="sched-ampm" style="background:var(--surface2);border:2px solid var(--border);border-radius:10px;padding:9px 8px;font-size:0.9rem;color:var(--text);font-weight:700;">
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+        <input type="number" id="sched-duration-input" placeholder="Duration (mins)" min="5"/>
+        <select id="sched-period-input">
+          <option value="morning">🌅 Morning</option>
+          <option value="afternoon">☀️ Afternoon</option>
+          <option value="evening">🌙 Evening</option>
+        </select>
+        <div class="form-btns">
+          <button class="btn-sm btn-green" id="save-sched-btn">✅ Save</button>
+          <button class="btn-sm btn-gray" id="cancel-sched-btn">Cancel</button>
+        </div>
+      </div>
+      <div class="period-section">
+        <div class="period-label">🌅 Morning</div>
+        <div id="timeline-morning"></div>
+        <div class="empty-state" id="empty-morning">Nothing scheduled</div>
+      </div>
+      <div class="period-section">
+        <div class="period-label">☀️ Afternoon</div>
+        <div id="timeline-afternoon"></div>
+        <div class="empty-state" id="empty-afternoon">Nothing scheduled</div>
+      </div>
+      <div class="period-section">
+        <div class="period-label">🌙 Evening</div>
+        <div id="timeline-evening"></div>
+        <div class="empty-state" id="empty-evening">Nothing scheduled</div>
+      </div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div class="tab-content hidden" id="tab-profile">
+      <div class="profile-hero">
+        <div class="profile-avatar-big" id="profile-avatar-big">👤</div>
+        <div class="profile-name-big" id="profile-name-big">User</div>
+        <div class="profile-email-big" id="profile-email-big">user@email.com</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-lbl">Tasks Done</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-streak">0🔥</div><div class="stat-lbl">Day Streak</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-missed">0</div><div class="stat-lbl">Missed</div></div>
+      </div>
+      <div class="overall-section">
+        <div class="overall-header"><span>Overall Performance</span><span class="overall-pct" id="overall-pct">0%</span></div>
+        <div class="overall-track"><div class="overall-fill" id="overall-fill"></div></div>
+        <div class="overall-msg" id="overall-msg">Keep going!</div>
+      </div>
+      <div class="streak-week">
+        <div class="section-title">📅 This Week</div>
+        <div class="streak-row" id="streak-row"></div>
+      </div>
+      <button class="btn-danger" id="clear-data-btn">🗑️ Clear All My Data</button>
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home"><span class="nav-icon">🏠</span><span class="nav-lbl">Home</span></button>
+    <button class="nav-btn" data-tab="calendar"><span class="nav-icon">📅</span><span class="nav-lbl">Calendar</span></button>
+    <button class="nav-btn" data-tab="schedule"><span class="nav-icon">🗓️</span><span class="nav-lbl">Schedule</span></button>
+    <button class="nav-btn" data-tab="profile"><span class="nav-icon">👤</span><span class="nav-lbl">Profile</span></button>
+  </nav>
+</div>
+
+<!-- ALARM OVERLAY -->
+<div class="alarm-overlay hidden" id="alarm-overlay">
+  <div class="alarm-popup">
+    <div class="alarm-icon" id="alarm-icon">🔔</div>
+    <div class="alarm-title" id="alarm-title">Reminder!</div>
+    <div class="alarm-msg" id="alarm-msg">Your task is starting soon</div>
+    <div class="alarm-task-name" id="alarm-task-name"></div>
+    <div class="alarm-popup-btns">
+      <button class="btn-sm btn-gray" id="alarm-snooze">Snooze 5min</button>
+      <button class="btn-sm btn-orange" id="alarm-dismiss">Dismiss</button>
+      <button class="btn-sm btn-green hidden" id="alarm-start-task">✅ Start Task</button>
+    </div>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
